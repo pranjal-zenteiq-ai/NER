@@ -1,56 +1,47 @@
 # Named Entity Recognition (NER)
 
-A Streamlit app for extracting named entities from text using spaCy's pre-trained models.
+A minimal Streamlit app that extracts named entities from text using spaCy.
 
-## Features
-
-- **Multiple Models**: Choose between small, medium, and large spaCy NER models
-- **Entity Extraction**: Identify and categorize named entities (people, places, organizations, etc.)
-- **Interactive UI**: User-friendly Streamlit interface for text analysis
-<img width="1126" height="656" alt="Screenshot from 2026-01-09 16-41-18" src="https://github.com/user-attachments/assets/fa876522-6d4f-4f3e-9bdb-3fc744099e81" />
-
-## Getting Started
-
-### Prerequisites
+## Requirements
 
 - Python 3.12+
-- Virtual environment activated
+- Virtual environment (recommended)
 
-### Installation
+## Quick start
 
-1. Clone the repository:
+1. Activate the project venv:
    ```bash
-   git clone https://github.com/PranjalBisen/NER.git
-   cd NER
+   source .venv/bin/activate
+   ```
+2. Install deps and the spaCy model:
+   ```bash
+   pip install -U streamlit spacy
+   python -m spacy download en_core_web_sm
+   ```
+3. Run the app:
+   ```bash
+   streamlit run app.py
    ```
 
-2. Install dependencies:
-   ```bash
-   source venv/bin/activate
-   venv/bin/pip install -r requirements.txt
-   ```
-
-### Running the App
-
-```bash
-source venv/bin/activate
-streamlit run app.py
-```
-
-The app will open in your browser at `http://localhost:8501`
+Open http://localhost:8501 in your browser.
 
 ## Usage
 
-1. Select a spaCy model size (small, medium, or large)
-2. Enter text in the text area
-3. Click "Extract Entities" to analyze the text
-4. View the extracted entities grouped by type
+- Select a spaCy model, paste text, and click **Extract Entities** to see grouped entities.
 
-## Technologies
+## Models (quick notes)
 
-- **Streamlit** - Web app framework
-- **spaCy** - NLP library for entity recognition
-- **Python** - Programming language
+- **en_core_web_sm** — Small and fast, lightweight, good for quick experiments. Lower accuracy and no word vectors.
+- **en_core_web_md** — Medium size with word vectors; better accuracy for similarity tasks and slightly slower.
+- **en_core_web_lg** — Large model with higher accuracy and larger vectors; slower and uses more memory.
+- **en_core_web_trf** — Transformer-based model (best accuracy for many NER tasks) but requires `spacy[transformers]` and a heavier install and more RAM; slower on CPU but often gives better results.
 
+Switch models in the app by clicking one of the model buttons (Small / Medium / Large / Transformer). If you pick the Transformer model, install it with:
 
+```bash
+pip install -U "spacy[transformers]"
+python -m spacy download en_core_web_trf
+```
+
+That's it — simple and ready to use.
 

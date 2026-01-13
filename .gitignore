@@ -92,3 +92,6 @@ coverage.xml
 # ===============================
 .env
 .env.*
+
+# Ignore dataset / inference artifacts
+Data Inference SS/
