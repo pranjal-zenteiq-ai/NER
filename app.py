@@ -4,9 +4,7 @@ import time
 
 st.title("Indic NER (ai4bharat/IndicNER)")
 
-st.markdown("Supports Indian languages like Hindi, Tamil, Telugu, Bengali, etc.")
-
-st.write("**Model:** ai4bharat/IndicNER")
+st.write("**Model:** RoBERTa based NER")
 
 text = st.text_area("Enter text (Hindi / Indic language)", height=150)
 
